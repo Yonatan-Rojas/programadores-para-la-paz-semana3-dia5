@@ -1,6 +1,6 @@
 const http = require("http")
 
-const puerto = 3000
+const puerto = 5000
 
 const servidor = http.createServer((request, response) => {
   console.log("Método recibido:", request.method)
@@ -42,7 +42,7 @@ const servidor = http.createServer((request, response) => {
   response.end()
 })
 
-servidor.listen(puerto, () => {
-  console.log("Servidor funcionando en http://localhost:3000")
-  console.log("Puedes abrir http://localhost:3000 en el navegador.")
+servidor.listen(puerto, "0.0.0.0", () => {
+  console.log(`Servidor funcionando en http://0.0.0.0:${puerto}`)
+  console.log(`Puedes abrir http://localhost:${puerto} en el navegador.`)
 })
